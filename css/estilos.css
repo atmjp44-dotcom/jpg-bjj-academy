@@ -28,7 +28,7 @@
    1. VARIABLES
    ========================================================= */
 
-:root {
+:root { /* Estan todos los colores agrupados y las fuentes tambien para cambiarlos mas facilmente*/
     --color-fondo: #111315;
     --color-superficie: #1D2024;
     --color-superficie-clara: #292D32;
@@ -167,6 +167,44 @@ textarea:focus-visible {
     color: var(--color-dorado);
 }
 
+/* Enlace de accesibilidad para saltar la navegación */
+
+.saltar-contenido {
+    position: absolute;
+    top: -100px;
+    left: 15px;
+    padding: 12px 20px;
+    background-color: var(--color-dorado);
+    color: var(--color-fondo);
+    z-index: 200;
+}
+
+.saltar-contenido:focus {
+    top: 15px;
+}
+
+/* Presentación de la página de inicio */
+
+.presentacion {
+    padding: 100px 0;
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    background-color: var(--color-fondo);
+}
+
+.presentacion h1 {
+    color: var(--color-blanco);
+    margin: 20px 0;
+}
+
+.presentacion p {
+    color: var(--color-texto);
+    line-height: 1.7;
+    max-width: 800px;
+    margin-bottom: 20px;
+}
+
 
 /* =========================================================
    6. CABECERA Y MENÚ DE NAVEGACIÓN
@@ -175,12 +213,7 @@ textarea:focus-visible {
 .cabecera {
     width: 100%;
     min-height: 85px;
-    height: auto;
-    padding: 15px 5%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 25px;
+    padding: 8px 0;
     background-color: var(--color-fondo);
     border-bottom: 1px solid var(--color-superficie-clara);
     position: sticky;
@@ -188,21 +221,39 @@ textarea:focus-visible {
     z-index: 100;
 }
 
+.cabecera-contenido {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.logo {
+    display: block;
+    flex-shrink: 0;
+}
+
 .logo img {
     width: 140px;
     height: auto;
 }
 
-.navegacion ul {
+.navegacion > ul {
     display: flex;
     align-items: center;
     gap: 25px;
 }
 
+.navegacion li {
+    list-style: none;
+}
+
 .navegacion a {
+    display: block;
     color: var(--color-blanco);
     font-size: 0.9rem;
     font-weight: 500;
+    text-decoration: none;
     transition: color 0.3s;
 }
 
@@ -210,33 +261,95 @@ textarea:focus-visible {
     color: var(--color-dorado);
 }
 
-.boton-cabecera {
-    padding: 12px 20px;
-    font-size: 0.8rem;
+/* Menú desplegable */
+
+.desplegable {
+    position: relative;
+}
+
+.navegacion .submenu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 220px;
+    padding: 10px 0;
+    flex-direction: column;
+    gap: 0;
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-superficie-clara);
+    border-radius: 5px;
+}
+
+.desplegable:hover > .submenu,
+.desplegable:focus-within > .submenu {
+    display: flex;
+}
+
+.navegacion:has(.desplegable:hover) .desplegable:focus-within:not(:hover) > .submenu {
+    display: none;
+}
+
+.navegacion .submenu a {
+    padding: 12px 18px;
+    white-space: nowrap;
+}
+
+.navegacion a:focus-visible {
+    outline: 2px solid var(--color-dorado);
+    outline-offset: 4px;
+}
+
+/* Adaptación para pantallas medianas */
+
+@media (max-width: 900px) and (min-width: 769px) {
+    .cabecera-contenido {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .navegacion > ul {
+        gap: 15px;
+    }
 }
 
 /* Adaptación de la cabecera a móviles */
 
-@media (max-width: 900px) {
+@media (max-width: 768px) {
     .cabecera {
-        flex-wrap: wrap;
-        justify-content: center;
+        position: relative;
+    }
+
+    .cabecera-contenido {
+        flex-direction: column;
+        gap: 15px;
     }
 
     .navegacion {
         width: 100%;
     }
 
-    .navegacion ul {
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 15px 25px;
+    .navegacion > ul {
+        flex-direction: column;
+        gap: 12px;
     }
-}
 
-@media (max-width: 768px) { /* Para que la cabecera en el movil al desplazarnos para abajo desaparezca*/
-    .cabecera {
-        position: relative;
+    .desplegable {
+        width: 100%;
+        text-align: center;
+    }
+
+    .navegacion .submenu {
+        position: static;
+        width: 100%;
+        min-width: 0;
+        border: none;
+        box-shadow: none;
+        background-color: var(--color-superficie);
+    }
+
+    .navegacion .submenu a {
+        white-space: normal;
     }
 }
 
@@ -245,16 +358,283 @@ textarea:focus-visible {
         width: 125px;
     }
 
-    .navegacion ul {
-        gap: 12px 18px;
-    }
-
     .navegacion a {
-        font-size: 0.8rem;
+        font-size: 0.85rem;
     }
 }
 
+/* Cabecera específica de la landing page */
 
+body:has(.hero) .cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 8px 5%;
+}
+
+body:has(.hero) .cabecera .navegacion {
+    width: auto;
+}
+
+body:has(.hero) .cabecera .navegacion > ul {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+body:has(.hero) .cabecera .navegacion li {
+    width: auto;
+}
+
+@media (max-width: 900px) {
+    body:has(.hero) .cabecera {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    body:has(.hero) .cabecera .navegacion {
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    body:has(.hero) .cabecera {
+        position: relative;
+        flex-direction: column;
+    }
+}
+
+/* =========================================================
+   6.1 CABECERA EXCLUYENDO LA LANDING PAGE
+   ========================================================= */
+
+/* Nueva cabecera de las páginas interiores */
+
+.pagina-interior .cabecera {
+    width: 100%;
+    min-height: 100px;
+    padding: 12px 0;
+}
+
+.pagina-interior .cabecera-contenido {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+/* Logotipo y nombre de la academia */
+
+.pagina-interior .marca {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-shrink: 0;
+    text-decoration: none;
+}
+
+.pagina-interior .marca img {
+    width: 110px;
+    height: auto;
+}
+
+.pagina-interior .marca-texto h2 {
+    color: var(--color-blanco);
+    font-size: 1.6rem;
+    margin-bottom: 5px;
+}
+
+.pagina-interior .marca-texto p {
+    color: var(--color-texto);
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+}
+
+/* Navegación principal */
+
+.pagina-interior .navegacion > ul {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.pagina-interior .navegacion li {
+    list-style: none;
+}
+
+.pagina-interior .navegacion a {
+    display: block;
+    position: relative;
+    color: var(--color-blanco);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.pagina-interior .navegacion a:hover {
+    color: var(--color-dorado);
+}
+
+/* Subrayado de los enlaces */
+
+.pagina-interior .navegacion > ul > li > a:not(.boton-cabecera)::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -7px;
+    width: 0;
+    height: 2px;
+    background-color: var(--color-dorado);
+    transition: width 0.3s;
+}
+
+.pagina-interior .navegacion > ul > li > a:hover::after,
+.pagina-interior .navegacion > ul > li > a[aria-current="page"]::after {
+    width: 100%;
+}
+
+/* Botón de prueba gratuita */
+
+.pagina-interior .boton-cabecera {
+    padding: 13px 18px;
+    background-color: var(--color-dorado);
+    color: var(--color-fondo);
+    border-radius: 4px;
+    text-align: center;
+}
+
+.pagina-interior .boton-cabecera:hover {
+    background-color: var(--color-blanco);
+    color: var(--color-fondo);
+}
+
+/* Menús desplegables */
+
+.pagina-interior .desplegable {
+    position: relative;
+}
+
+.pagina-interior .navegacion .submenu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 220px;
+    padding: 12px 0;
+    flex-direction: column;
+    gap: 0;
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-superficie-clara);
+    border-radius: 5px;
+}
+
+.pagina-interior .desplegable:hover > .submenu,
+.pagina-interior .desplegable:focus-within > .submenu {
+    display: flex;
+}
+
+.pagina-interior .navegacion:has(.desplegable:hover) .desplegable:focus-within:not(:hover) > .submenu {
+    display: none;
+}
+
+.pagina-interior .navegacion .submenu a {
+    padding: 13px 18px;
+    white-space: nowrap;
+    font-weight: 400;
+}
+
+.pagina-interior .navegacion .submenu a:hover {
+    background-color: var(--color-superficie-clara);
+}
+
+.pagina-interior .navegacion a:focus-visible {
+    outline: 2px solid var(--color-dorado);
+    outline-offset: 4px;
+}
+
+/* Pantallas medianas */
+
+@media (max-width: 1050px) and (min-width: 769px) {
+    .pagina-interior .cabecera-contenido {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .pagina-interior .navegacion > ul {
+        gap: 20px;
+    }
+}
+
+/* Adaptación a móviles */
+
+@media (max-width: 768px) {
+    .pagina-interior .cabecera {
+        position: relative;
+    }
+
+    .pagina-interior .cabecera-contenido {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .pagina-interior .marca img {
+        width: 90px;
+    }
+
+    .pagina-interior .marca-texto h2 {
+        font-size: 1.3rem;
+    }
+
+    .pagina-interior .navegacion {
+        width: 100%;
+    }
+
+    .pagina-interior .navegacion > ul {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .pagina-interior .desplegable {
+        width: 100%;
+        text-align: center;
+    }
+
+    .pagina-interior .navegacion .submenu {
+        position: static;
+        width: 100%;
+        min-width: 0;
+        border: none;
+        background-color: var(--color-superficie);
+    }
+
+    .pagina-interior .navegacion .submenu a {
+        white-space: normal;
+    }
+
+    .pagina-interior .boton-cabecera {
+        display: inline-block;
+    }
+}
+
+@media (max-width: 500px) {
+    .pagina-interior .marca {
+        gap: 12px;
+    }
+
+    .pagina-interior .marca img {
+        width: 75px;
+    }
+
+    .pagina-interior .marca-texto h2 {
+        font-size: 1.05rem;
+    }
+
+    .pagina-interior .marca-texto p {
+        font-size: 0.65rem;
+    }
+}
 
 
 /* =========================================================
@@ -264,7 +644,7 @@ textarea:focus-visible {
 
 /* HERO PRINCIPAL */
 
-.hero {
+.hero { /* Es la primera vista de la página web*/
     min-height: 700px;
     display: flex;
     align-items: center;
@@ -295,7 +675,7 @@ textarea:focus-visible {
     text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
 }
 
-.hero h1 span {
+.hero h1 span { /* E separado esta parte del titulo para para darle otro color y destacarla*/
     display: block;
      color: #E5B64F;
     text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
@@ -341,7 +721,7 @@ textarea:focus-visible {
 
 /* SECCIÓN ACADEMIA */
 
-.academia .contenedor {
+.academia .contenedor { /* Esto es para cuando se visualiza en pantallas grandes se coloca la imagen y el texto uno al lado del otro*/
     display: flex;
     align-items: center;
     gap: 50px;
@@ -380,7 +760,7 @@ textarea:focus-visible {
     background-color: var(--color-superficie);
 }
 
-.tarjetas-entrenamiento {
+.tarjetas-entrenamiento { /* El grid lo utilizo para organizar las tarjetas en columnas*/
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 30px;
@@ -661,7 +1041,7 @@ textarea:focus-visible {
     margin: 0 auto 50px;
 }
 
-.contacto-contenido {
+.contacto-contenido { /* Es para organizar la información de contacto y el formulario en dos columnas*/
     display: grid;
     grid-template-columns: 1fr 1.2fr;
     gap: 50px;
@@ -711,7 +1091,261 @@ textarea:focus-visible {
 /* Estilos para las páginas interiores del sitio.
    Se completará cuando creemos las páginas adicionales. */
 
+/* Página de inicio */
 
+.pagina-interior .presentacion {
+    padding: 80px 0;
+    text-align: center;
+}
+
+.pagina-interior .presentacion h1 {
+    color: var(--color-blanco);
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+}
+
+.pagina-interior .presentacion p {
+    color: var(--color-texto);
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+
+.pagina-interior .presentacion .etiqueta {
+    color: var(--color-dorado);
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+/* Tarjetas de acceso */
+
+.pagina-interior .accesos {
+    padding: 60px 0 80px;
+    background-color: var(--color-superficie);
+    text-align: center;
+}
+
+.pagina-interior .accesos h2,
+.pagina-interior .sobre-bjj h2 {
+    color: var(--color-dorado);
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.pagina-interior .accesos-intro {
+    color: var(--color-texto);
+    margin-bottom: 40px;
+}
+
+.pagina-interior .tarjetas-inicio {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    text-align: left;
+}
+
+.pagina-interior .tarjeta-inicio {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-fondo);
+    border: 1px solid var(--color-superficie-clara);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.pagina-interior .tarjeta-inicio:hover,
+.pagina-interior .tarjeta-inicio:focus-within {
+    border-color: var(--color-dorado);
+    box-shadow: 0 0 12px rgba(214, 164, 66, 0.2);
+}
+
+.pagina-interior .tarjeta-inicio img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.pagina-interior .tarjeta-inicio-contenido {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 25px;
+}
+
+.pagina-interior .tarjeta-inicio h3 {
+    color: var(--color-dorado);
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+}
+
+.pagina-interior .tarjeta-inicio p {
+    color: var(--color-texto);
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.pagina-interior .boton-tarjeta {
+    display: inline-block;
+    align-self: flex-start;
+    margin-top: auto;
+    padding: 12px 18px;
+    background-color: var(--color-dorado);
+    color: var(--color-fondo);
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 700;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.pagina-interior .boton-tarjeta:hover {
+    background-color: var(--color-blanco);
+    color: var(--color-fondo);
+}
+
+/* Información sobre el BJJ */
+
+.pagina-interior .sobre-bjj {
+    padding: 80px 0;
+}
+
+.pagina-interior .sobre-bjj h2 {
+    margin-bottom: 15px;
+}
+
+.pagina-interior .sobre-bjj p {
+    color: var(--color-texto);
+    line-height: 1.8;
+    max-width: 900px;
+    margin-bottom: 35px;
+}
+
+/* Adaptación a pantallas medianas */
+
+@media (max-width: 1000px) {
+    .pagina-interior .tarjetas-inicio {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Adaptación a móviles */
+
+@media (max-width: 600px) {
+    .pagina-interior .presentacion {
+        padding: 55px 0;
+    }
+
+    .pagina-interior .presentacion h1 {
+        font-size: 2.5rem;
+    }
+
+    .pagina-interior .tarjetas-inicio {
+        grid-template-columns: 1fr;
+    }
+
+    .pagina-interior .accesos h2,
+    .pagina-interior .sobre-bjj h2 {
+        font-size: 2rem;
+    }
+
+    .pagina-interior .tarjeta-inicio img {
+        height: 200px;
+    }
+}
+
+/* Ajuste del encuadre de algunas fotografías */
+
+.pagina-interior .tarjeta-inicio:nth-child(3) img {
+    object-position: center 35%;
+}
+
+.pagina-interior .tarjeta-inicio:nth-child(6) img {
+    object-position: center 35%;
+}
+
+.pagina-interior .presentacion {
+    padding: 110px 0;
+    text-align: center;
+    background-image:
+        linear-gradient(rgba(17, 19, 21, 0.65), rgba(17, 19, 21, 0.75)),
+        url("../img/principal-inicio.jpg");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+/* Sección de primera clase gratuita */
+
+.pagina-interior .clase-gratuita {
+    padding: 65px 0;
+    background-color: var(--color-superficie);
+    border-top: 1px solid var(--color-superficie-clara);
+}
+
+.pagina-interior .clase-gratuita .contenedor {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.pagina-interior .clase-gratuita-texto {
+    max-width: 750px;
+}
+
+.pagina-interior .clase-gratuita .etiqueta {
+    color: var(--color-dorado);
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.pagina-interior .clase-gratuita h2 {
+    color: var(--color-blanco);
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.pagina-interior .clase-gratuita-texto p:not(.etiqueta) {
+    color: var(--color-texto);
+    line-height: 1.7;
+}
+
+.pagina-interior .boton-clase-gratuita {
+    flex-shrink: 0;
+    display: inline-block;
+    padding: 16px 25px;
+    background-color: var(--color-dorado);
+    color: var(--color-fondo);
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 700;
+    text-align: center;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.pagina-interior .boton-clase-gratuita:hover {
+    background-color: var(--color-blanco);
+    color: var(--color-fondo);
+}
+
+@media (max-width: 768px) {
+    .pagina-interior .clase-gratuita .contenedor {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 25px;
+    }
+
+    .pagina-interior .clase-gratuita h2 {
+        font-size: 2rem;
+    }
+
+    .pagina-interior .boton-clase-gratuita {
+        font-size: 0.85rem;
+    }
+}
 
 /* =========================================================
    9. FORMULARIO
@@ -750,7 +1384,7 @@ textarea:focus-visible {
     font-size: 1rem;
 }
 
-.campo input:focus,
+.campo input:focus, /* Al seleccionar un campo del formulario se marca el borde en dorado*/
 .campo select:focus,
 .campo textarea:focus {
     border-color: var(--color-dorado);
@@ -790,8 +1424,14 @@ textarea:focus-visible {
 .pie-contenido {
     display: flex;
     justify-content: space-between;
-    gap: 50px;
+    gap: 40px;
     padding-bottom: 40px;
+}
+
+.pie-marca,
+.pie-navegacion,
+.pie-contacto {
+    flex: 1;
 }
 
 .pie-marca img {
@@ -805,9 +1445,11 @@ textarea:focus-visible {
     transform: scale(1.05);
 }
 
-.pie-marca h3 {
+.pie-marca h3,
+.pie-navegacion h3,
+.pie-contacto h3 {
     color: var(--color-dorado);
-    margin-bottom: 8px;
+    margin-bottom: 10px;
 }
 
 .pie-marca p {
@@ -817,28 +1459,40 @@ textarea:focus-visible {
 .pie-navegacion {
     display: flex;
     flex-direction: column;
-    gap: 20px;
-}
-
-.pie-navegacion h3 {
-    color: var(--color-dorado);
-    margin-bottom: 5px;
+    gap: 15px;
 }
 
 .pie-navegacion nav {
     display: flex;
     flex-wrap: wrap;
-    gap: 25px;
+    gap: 15px 25px;
 }
 
-.pie-navegacion a {
+.pie-navegacion a,
+.pie-contacto a {
     color: var(--color-texto);
     text-decoration: none;
     transition: color 0.3s;
 }
 
-.pie-navegacion a:hover {
+.pie-navegacion a:hover,
+.pie-contacto a:hover {
     color: var(--color-dorado);
+}
+
+.pie-contacto {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.pie-contacto p {
+    color: var(--color-texto);
+    line-height: 1.5;
+}
+
+.pie-contacto strong {
+    color: var(--color-blanco);
 }
 
 .pie-final {
@@ -852,46 +1506,120 @@ textarea:focus-visible {
     margin-bottom: 10px;
 }
 
+/* Adaptación del pie de página a móviles */
+
 @media (max-width: 768px) {
     .pie-contenido {
         flex-direction: column;
         text-align: center;
         align-items: center;
+        gap: 35px;
+    }
+
+    .pie-marca,
+    .pie-navegacion,
+    .pie-contacto {
+        width: 100%;
     }
 
     .pie-navegacion nav {
         justify-content: center;
     }
-
-    .pie-contacto {
-    text-align: center;
-    }
 }
 
-.pie-contacto {
+
+/* Distribución de enlaces en el pie de la landing */
+
+body:has(.hero) .pie-navegacion nav {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    gap: 15px 35px;
+}
+
+/* Organización del pie de las páginas interiores */
+
+.pagina-interior .pie-escuela,
+.pagina-interior .pie-disciplinas {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.pagina-interior .pie-escuela nav,
+.pagina-interior .pie-disciplinas nav {
     display: flex;
     flex-direction: column;
     gap: 12px;
 }
 
-.pie-contacto h3 {
-    color: var(--color-dorado);
-    margin-bottom: 5px;
-}
-
-.pie-contacto p {
+.pagina-interior .pie-escuela a,
+.pagina-interior .pie-disciplinas a {
     color: var(--color-texto);
-    line-height: 1.5;
+    text-decoration: none;
+    transition: color 0.3s;
 }
 
-.pie-contacto strong {
-    color: var(--color-blanco);
+.pagina-interior .pie-escuela a:hover,
+.pagina-interior .pie-disciplinas a:hover {
+    color: var(--color-dorado);
 }
 
+/* Enlace a la política de privacidad */
 
+.pie-final {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
 
+.pie-final p {
+    margin-bottom: 0;
+}
 
+.pie-final a {
+    color: var(--color-texto);
+    text-decoration: none;
+    transition: color 0.3s;
+}
 
+.pie-final a:hover {
+    color: var(--color-dorado);
+}
+
+/* Adaptación del pie a móviles */
+
+@media (max-width: 768px) {
+    body:has(.hero) .pie-navegacion nav {
+        grid-template-columns: repeat(2, max-content);
+        justify-content: center;
+        gap: 15px 25px;
+    }
+
+    .pagina-interior .pie-contenido {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .pagina-interior .pie-escuela,
+    .pagina-interior .pie-disciplinas,
+    .pagina-interior .pie-contacto {
+        align-items: center;
+    }
+
+    .pie-final {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+.pagina-interior .pie-escuela h3,
+.pagina-interior .pie-disciplinas h3 {/*Da el color a La academia y a Disciplinas*/
+    color: var(--color-dorado);
+}
 
 /* =========================================================
    11. AMPLIACIONES
@@ -906,7 +1634,7 @@ textarea:focus-visible {
     transition: transform 0.3s, border-color 0.3s;
 }
 
-.tarjeta:hover,
+.tarjeta:hover, /* Es para que cuando pasemos el raton por encima de las tarjetas como que suban un poco*/
 .tarjeta-equipo:hover,
 .foto-competicion:hover,
 .valor:hover {
@@ -936,7 +1664,7 @@ textarea:focus-visible {
    12. MOVIMIENTO REDUCIDO
    ========================================================= */
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) { /* Esto sirve para reducir las animacions y que tengan menos movimiento*/
     html {
         scroll-behavior: auto;
     }
