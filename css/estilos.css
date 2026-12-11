@@ -1,6 +1,6 @@
 /* =========================================================
    HOJA DE ESTILOS DE: JPG BJJ ACADEMY
-   Autor/a: [Tu nombre]
+   Autor/a: Juan Pedro Carratalá Santos
    Una sola hoja para todas las páginas del sitio.
    Cada regla va en su categoría. Los @media de cada
    categoría, al final de esa misma categoría.
@@ -28,6 +28,7 @@
    1. VARIABLES
    ========================================================= */
 
+/* Guardo aquí las variables generales de colores, fuentes y medidas que usa la web. */
 :root { /* Estan todos los colores agrupados y las fuentes tambien para cambiarlos mas facilmente*/
     --color-fondo: #111315;
     --color-superficie: #1D2024;
@@ -48,16 +49,19 @@
    2. BASE
    ========================================================= */
 
+/* Quito los estilos por defecto de todos los elementos para partir de una base común. */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+/* Define los ajustes generales de la página, como el desplazamiento, el fondo y el texto. */
 html {
     scroll-behavior: smooth;
 }
 
+/* Define los ajustes generales de la página, como el desplazamiento, el fondo y el texto. */
 body {
     background-color: var(--color-fondo);
     color: var(--color-texto);
@@ -65,16 +69,19 @@ body {
     line-height: 1.6;
 }
 
+/* Controla cómo se muestran las imágenes para que se adapten al espacio disponible. */
 img {
     max-width: 100%;
     display: block;
 }
 
+/* Define la apariencia de los enlaces de la página. */
 a {
     color: inherit;
     text-decoration: none;
 }
 
+/* Ajusta la lista y la distribución de sus elementos. */
 ul {
     list-style: none;
 }
@@ -86,6 +93,7 @@ ul {
 
 h1,
 h2,
+/* Define la apariencia de los títulos para mantener la jerarquía visual. */
 h3 {
     color: var(--color-blanco);
     font-family: var(--fuente-titulos);
@@ -94,18 +102,22 @@ h3 {
     letter-spacing: 1px;
 }
 
+/* Define la apariencia de los títulos para mantener la jerarquía visual. */
 h1 {
     font-size: 4.5rem;
 }
 
+/* Define la apariencia de los títulos para mantener la jerarquía visual. */
 h2 {
     font-size: 3rem;
 }
 
+/* Define la apariencia de los títulos para mantener la jerarquía visual. */
 h3 {
     font-size: 2rem;
 }
 
+/* Ajusta la apariencia de los párrafos de texto. */
 p {
     font-size: 1rem;
 }
@@ -119,11 +131,13 @@ a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 select:focus-visible,
+/* Indico visualmente qué elemento está seleccionado al navegar con el teclado. */
 textarea:focus-visible {
     outline: 3px solid var(--color-dorado);
     outline-offset: 4px;
 }
 
+/* Cambio el aspecto del texto cuando el usuario lo selecciona. */
 ::selection {
     background-color: var(--color-dorado);
     color: var(--color-fondo);
@@ -134,12 +148,14 @@ textarea:focus-visible {
    5. ESTRUCTURA GENERAL
    ========================================================= */
 
+/* Centra el contenido y limita su anchura para mantener una buena lectura. */
 .contenedor {
     width: 90%;
     max-width: var(--ancho-contenedor);
     margin: 0 auto;
 }
 
+/* Da formato a la pequeña etiqueta que acompaña a algunos títulos. */
 .etiqueta {
     color: var(--color-dorado);
     font-size: 0.85rem;
@@ -148,6 +164,7 @@ textarea:focus-visible {
     text-transform: uppercase;
 }
 
+/* Define la apariencia y el comportamiento visual de este botón. */
 .boton {
     display: inline-block;
     padding: 15px 28px;
@@ -160,8 +177,10 @@ textarea:focus-visible {
     text-align: center;
     border: 2px solid var(--color-dorado);
     transition: background-color 0.3s, color 0.3s;
+    border-radius: 5px; /*Modificación mia sin IA para redondear las esquinas de los botonoes*/
 }
 
+/* Cambio el aspecto del elemento cuando el ratón pasa por encima. */
 .boton:hover {
     background-color: transparent;
     color: var(--color-dorado);
@@ -169,6 +188,7 @@ textarea:focus-visible {
 
 /* Enlace de accesibilidad para saltar la navegación */
 
+/* Permite mostrar y dar formato al enlace para saltar directamente al contenido. */
 .saltar-contenido {
     position: absolute;
     top: -100px;
@@ -179,12 +199,14 @@ textarea:focus-visible {
     z-index: 200;
 }
 
+/* Indico visualmente qué elemento está seleccionado al navegar con el teclado. */
 .saltar-contenido:focus {
     top: 15px;
 }
 
 /* Presentación de la página de inicio */
 
+/* Da formato al bloque de presentación de la página. */
 .presentacion {
     padding: 100px 0;
     min-height: 60vh;
@@ -193,11 +215,13 @@ textarea:focus-visible {
     background-color: var(--color-fondo);
 }
 
+/* Da formato al bloque de presentación de la página. */
 .presentacion h1 {
     color: var(--color-blanco);
     margin: 20px 0;
 }
 
+/* Da formato al bloque de presentación de la página. */
 .presentacion p {
     color: var(--color-texto);
     line-height: 1.7;
@@ -210,6 +234,7 @@ textarea:focus-visible {
    6. CABECERA Y MENÚ DE NAVEGACIÓN
    ========================================================= */
 
+/* Organiza la cabecera de la página y la presentación del logotipo. */
 .cabecera {
     width: 100%;
     min-height: 85px;
@@ -221,6 +246,7 @@ textarea:focus-visible {
     z-index: 100;
 }
 
+/* Organiza la cabecera de la página y la presentación del logotipo. */
 .cabecera-contenido {
     display: flex;
     align-items: center;
@@ -228,26 +254,31 @@ textarea:focus-visible {
     gap: 25px;
 }
 
+/* Organiza la cabecera de la página y la presentación del logotipo. */
 .logo {
     display: block;
     flex-shrink: 0;
 }
 
+/* Organiza la cabecera de la página y la presentación del logotipo. */
 .logo img {
     width: 140px;
     height: auto;
 }
 
+/* Da formato al menú de navegación y a sus enlaces. */
 .navegacion > ul {
     display: flex;
     align-items: center;
     gap: 25px;
 }
 
+/* Da formato al menú de navegación y a sus enlaces. */
 .navegacion li {
     list-style: none;
 }
 
+/* Da formato al menú de navegación y a sus enlaces. */
 .navegacion a {
     display: block;
     color: var(--color-blanco);
@@ -257,16 +288,20 @@ textarea:focus-visible {
     transition: color 0.3s;
 }
 
+/* Cambio el aspecto del elemento cuando el ratón pasa por encima. */
 .navegacion a:hover {
     color: var(--color-dorado);
+    text-decoration: underline;/*Cambio añadido por mi sin IA, para que al pasar el raton por encima de la navegación se subraye tambien el enlace*/
 }
 
 /* Menú desplegable */
 
+/* Controla la posición, apariencia o apertura del menú desplegable y sus opciones. */
 .desplegable {
     position: relative;
 }
 
+/* Controla la posición, apariencia o apertura del menú desplegable y sus opciones. */
 .navegacion .submenu {
     display: none;
     position: absolute;
@@ -282,32 +317,73 @@ textarea:focus-visible {
 }
 
 .desplegable:hover > .submenu,
+/* Indico visualmente qué elemento está seleccionado al navegar con el teclado. */
 .desplegable:focus-within > .submenu {
     display: flex;
 }
 
+/* Indico visualmente qué elemento está seleccionado al navegar con el teclado. */
 .navegacion:has(.desplegable:hover) .desplegable:focus-within:not(:hover) > .submenu {
     display: none;
 }
 
+/* Controla la posición, apariencia o apertura del menú desplegable y sus opciones. */
 .navegacion .submenu a {
     padding: 12px 18px;
     white-space: nowrap;
 }
 
+/* Indico visualmente qué elemento está seleccionado al navegar con el teclado. */
 .navegacion a:focus-visible {
     outline: 2px solid var(--color-dorado);
     outline-offset: 4px;
 }
 
+/* Indicador de página activa */
+
+/* Da formato al menú de navegación y a sus enlaces. */
+.pagina-interior .navegacion a[aria-current="page"] {
+    color: var(--color-dorado);
+}
+
+/* Subrayado de páginas principales */
+
+/* Da formato al menú de navegación y a sus enlaces. */
+.pagina-interior .navegacion > ul > li > a[aria-current="page"]::after {
+    width: 100%;
+}
+
+/* Apartado activo dentro de los desplegables */
+
+/* Controla la posición, apariencia o apertura del menú desplegable y sus opciones. */
+.pagina-interior .navegacion .submenu a[aria-current="page"] {
+    color: var(--color-dorado);
+    background-color: var(--color-superficie-clara);
+}
+
+/* Menú principal correspondiente al apartado activo */
+
+/* Controla la posición, apariencia o apertura del menú desplegable y sus opciones. */
+.pagina-interior .navegacion .desplegable:has(.submenu a[aria-current="page"]) > a {
+    color: var(--color-dorado);
+}
+
+/* Controla la posición, apariencia o apertura del menú desplegable y sus opciones. */
+.pagina-interior .navegacion .desplegable:has(.submenu a[aria-current="page"]) > a::after {
+    width: 100%;
+}
+
 /* Adaptación para pantallas medianas */
 
+/* Ajusto estos estilos para pantallas de tamaño intermedio, entre los anchos indicados en esta consulta. */
 @media (max-width: 900px) and (min-width: 769px) {
+    /* Organiza la cabecera de la página y la presentación del logotipo. */
     .cabecera-contenido {
         flex-wrap: wrap;
         justify-content: center;
     }
 
+    /* Da formato al menú de navegación y a sus enlaces. */
     .navegacion > ul {
         gap: 15px;
     }
@@ -315,30 +391,37 @@ textarea:focus-visible {
 
 /* Adaptación de la cabecera a móviles */
 
+/* Adapto estos estilos a pantallas de hasta 768 píxeles de ancho. */
 @media (max-width: 768px) {
+    /* Organiza la cabecera de la página y la presentación del logotipo. */
     .cabecera {
         position: relative;
     }
 
+    /* Organiza la cabecera de la página y la presentación del logotipo. */
     .cabecera-contenido {
         flex-direction: column;
         gap: 15px;
     }
 
+    /* Da formato al menú de navegación y a sus enlaces. */
     .navegacion {
         width: 100%;
     }
 
+    /* Da formato al menú de navegación y a sus enlaces. */
     .navegacion > ul {
         flex-direction: column;
         gap: 12px;
     }
 
+    /* Controla la posición, apariencia o apertura del menú desplegable y sus opciones. */
     .desplegable {
         width: 100%;
         text-align: center;
     }
 
+    /* Controla la posición, apariencia o apertura del menú desplegable y sus opciones. */
     .navegacion .submenu {
         position: static;
         width: 100%;
@@ -348,16 +431,20 @@ textarea:focus-visible {
         background-color: var(--color-superficie);
     }
 
+    /* Controla la posición, apariencia o apertura del menú desplegable y sus opciones. */
     .navegacion .submenu a {
         white-space: normal;
     }
 }
 
+/* Adapto estos estilos a pantallas de hasta 500 píxeles de ancho. */
 @media (max-width: 500px) {
+    /* Organiza la cabecera de la página y la presentación del logotipo. */
     .logo img {
         width: 125px;
     }
 
+    /* Da formato al menú de navegación y a sus enlaces. */
     .navegacion a {
         font-size: 0.85rem;
     }
@@ -365,6 +452,7 @@ textarea:focus-visible {
 
 /* Cabecera específica de la landing page */
 
+/* Organiza la cabecera de la página y la presentación del logotipo. */
 body:has(.hero) .cabecera {
     display: flex;
     align-items: center;
@@ -373,32 +461,40 @@ body:has(.hero) .cabecera {
     padding: 8px 5%;
 }
 
+/* Da formato al menú de navegación y a sus enlaces. */
 body:has(.hero) .cabecera .navegacion {
     width: auto;
 }
 
+/* Da formato al menú de navegación y a sus enlaces. */
 body:has(.hero) .cabecera .navegacion > ul {
     flex-direction: row;
     flex-wrap: wrap;
     justify-content: center;
 }
 
+/* Da formato al menú de navegación y a sus enlaces. */
 body:has(.hero) .cabecera .navegacion li {
     width: auto;
 }
 
+/* Adapto estos estilos a pantallas de hasta 900 píxeles de ancho. */
 @media (max-width: 900px) {
+    /* Organiza la cabecera de la página y la presentación del logotipo. */
     body:has(.hero) .cabecera {
         flex-wrap: wrap;
         justify-content: center;
     }
 
+    /* Da formato al menú de navegación y a sus enlaces. */
     body:has(.hero) .cabecera .navegacion {
         width: 100%;
     }
 }
 
+/* Adapto estos estilos a pantallas de hasta 768 píxeles de ancho. */
 @media (max-width: 768px) {
+    /* Organiza la cabecera de la página y la presentación del logotipo. */
     body:has(.hero) .cabecera {
         position: relative;
         flex-direction: column;
@@ -411,12 +507,14 @@ body:has(.hero) .cabecera .navegacion li {
 
 /* Nueva cabecera de las páginas interiores */
 
+/* Organiza la cabecera de la página y la presentación del logotipo. */
 .pagina-interior .cabecera {
     width: 100%;
     min-height: 100px;
     padding: 12px 0;
 }
 
+/* Organiza la cabecera de la página y la presentación del logotipo. */
 .pagina-interior .cabecera-contenido {
     display: flex;
     align-items: center;
@@ -426,6 +524,7 @@ body:has(.hero) .cabecera .navegacion li {
 
 /* Logotipo y nombre de la academia */
 
+/* Organiza la cabecera de la página y la presentación del logotipo. */
 .pagina-interior .marca {
     display: flex;
     align-items: center;
@@ -434,17 +533,20 @@ body:has(.hero) .cabecera .navegacion li {
     text-decoration: none;
 }
 
+/* Organiza la cabecera de la página y la presentación del logotipo. */
 .pagina-interior .marca img {
     width: 110px;
     height: auto;
 }
 
+/* Organiza la cabecera de la página y la presentación del logotipo. */
 .pagina-interior .marca-texto h2 {
     color: var(--color-blanco);
     font-size: 1.6rem;
     margin-bottom: 5px;
 }
 
+/* Organiza la cabecera de la página y la presentación del logotipo. */
 .pagina-interior .marca-texto p {
     color: var(--color-texto);
     font-size: 0.75rem;
@@ -453,16 +555,19 @@ body:has(.hero) .cabecera .navegacion li {
 
 /* Navegación principal */
 
+/* Da formato al menú de navegación y a sus enlaces. */
 .pagina-interior .navegacion > ul {
     display: flex;
     align-items: center;
     gap: 28px;
 }
 
+/* Da formato al menú de navegación y a sus enlaces. */
 .pagina-interior .navegacion li {
     list-style: none;
 }
 
+/* Da formato al menú de navegación y a sus enlaces. */
 .pagina-interior .navegacion a {
     display: block;
     position: relative;
@@ -473,12 +578,14 @@ body:has(.hero) .cabecera .navegacion li {
     transition: color 0.3s;
 }
 
+/* Cambio el aspecto del elemento cuando el ratón pasa por encima. */
 .pagina-interior .navegacion a:hover {
     color: var(--color-dorado);
 }
 
 /* Subrayado de los enlaces */
 
+/* Da formato al menú de navegación y a sus enlaces. */
 .pagina-interior .navegacion > ul > li > a:not(.boton-cabecera)::after {
     content: "";
     position: absolute;
@@ -491,12 +598,14 @@ body:has(.hero) .cabecera .navegacion li {
 }
 
 .pagina-interior .navegacion > ul > li > a:hover::after,
+/* Da formato al menú de navegación y a sus enlaces. */
 .pagina-interior .navegacion > ul > li > a[aria-current="page"]::after {
     width: 100%;
 }
 
 /* Botón de prueba gratuita */
 
+/* Organiza la cabecera de la página y la presentación del logotipo. */
 .pagina-interior .boton-cabecera {
     padding: 13px 18px;
     background-color: var(--color-dorado);
@@ -505,6 +614,7 @@ body:has(.hero) .cabecera .navegacion li {
     text-align: center;
 }
 
+/* Cambio el aspecto del elemento cuando el ratón pasa por encima. */
 .pagina-interior .boton-cabecera:hover {
     background-color: var(--color-blanco);
     color: var(--color-fondo);
@@ -512,10 +622,12 @@ body:has(.hero) .cabecera .navegacion li {
 
 /* Menús desplegables */
 
+/* Controla la posición, apariencia o apertura del menú desplegable y sus opciones. */
 .pagina-interior .desplegable {
     position: relative;
 }
 
+/* Controla la posición, apariencia o apertura del menú desplegable y sus opciones. */
 .pagina-interior .navegacion .submenu {
     display: none;
     position: absolute;
@@ -531,24 +643,29 @@ body:has(.hero) .cabecera .navegacion li {
 }
 
 .pagina-interior .desplegable:hover > .submenu,
+/* Indico visualmente qué elemento está seleccionado al navegar con el teclado. */
 .pagina-interior .desplegable:focus-within > .submenu {
     display: flex;
 }
 
+/* Indico visualmente qué elemento está seleccionado al navegar con el teclado. */
 .pagina-interior .navegacion:has(.desplegable:hover) .desplegable:focus-within:not(:hover) > .submenu {
     display: none;
 }
 
+/* Controla la posición, apariencia o apertura del menú desplegable y sus opciones. */
 .pagina-interior .navegacion .submenu a {
     padding: 13px 18px;
     white-space: nowrap;
     font-weight: 400;
 }
 
+/* Cambio el aspecto del elemento cuando el ratón pasa por encima. */
 .pagina-interior .navegacion .submenu a:hover {
     background-color: var(--color-superficie-clara);
 }
 
+/* Indico visualmente qué elemento está seleccionado al navegar con el teclado. */
 .pagina-interior .navegacion a:focus-visible {
     outline: 2px solid var(--color-dorado);
     outline-offset: 4px;
@@ -556,12 +673,15 @@ body:has(.hero) .cabecera .navegacion li {
 
 /* Pantallas medianas */
 
+/* Ajusto estos estilos para pantallas de tamaño intermedio, entre los anchos indicados en esta consulta. */
 @media (max-width: 1050px) and (min-width: 769px) {
+    /* Organiza la cabecera de la página y la presentación del logotipo. */
     .pagina-interior .cabecera-contenido {
         flex-wrap: wrap;
         justify-content: center;
     }
 
+    /* Da formato al menú de navegación y a sus enlaces. */
     .pagina-interior .navegacion > ul {
         gap: 20px;
     }
@@ -569,38 +689,47 @@ body:has(.hero) .cabecera .navegacion li {
 
 /* Adaptación a móviles */
 
+/* Adapto estos estilos a pantallas de hasta 768 píxeles de ancho. */
 @media (max-width: 768px) {
+    /* Organiza la cabecera de la página y la presentación del logotipo. */
     .pagina-interior .cabecera {
         position: relative;
     }
 
+    /* Organiza la cabecera de la página y la presentación del logotipo. */
     .pagina-interior .cabecera-contenido {
         flex-direction: column;
         gap: 20px;
     }
 
+    /* Organiza la cabecera de la página y la presentación del logotipo. */
     .pagina-interior .marca img {
         width: 90px;
     }
 
+    /* Organiza la cabecera de la página y la presentación del logotipo. */
     .pagina-interior .marca-texto h2 {
         font-size: 1.3rem;
     }
 
+    /* Da formato al menú de navegación y a sus enlaces. */
     .pagina-interior .navegacion {
         width: 100%;
     }
 
+    /* Da formato al menú de navegación y a sus enlaces. */
     .pagina-interior .navegacion > ul {
         flex-direction: column;
         gap: 18px;
     }
 
+    /* Controla la posición, apariencia o apertura del menú desplegable y sus opciones. */
     .pagina-interior .desplegable {
         width: 100%;
         text-align: center;
     }
 
+    /* Controla la posición, apariencia o apertura del menú desplegable y sus opciones. */
     .pagina-interior .navegacion .submenu {
         position: static;
         width: 100%;
@@ -609,28 +738,35 @@ body:has(.hero) .cabecera .navegacion li {
         background-color: var(--color-superficie);
     }
 
+    /* Controla la posición, apariencia o apertura del menú desplegable y sus opciones. */
     .pagina-interior .navegacion .submenu a {
         white-space: normal;
     }
 
+    /* Organiza la cabecera de la página y la presentación del logotipo. */
     .pagina-interior .boton-cabecera {
         display: inline-block;
     }
 }
 
+/* Adapto estos estilos a pantallas de hasta 500 píxeles de ancho. */
 @media (max-width: 500px) {
+    /* Organiza la cabecera de la página y la presentación del logotipo. */
     .pagina-interior .marca {
         gap: 12px;
     }
 
+    /* Organiza la cabecera de la página y la presentación del logotipo. */
     .pagina-interior .marca img {
         width: 75px;
     }
 
+    /* Organiza la cabecera de la página y la presentación del logotipo. */
     .pagina-interior .marca-texto h2 {
         font-size: 1.05rem;
     }
 
+    /* Organiza la cabecera de la página y la presentación del logotipo. */
     .pagina-interior .marca-texto p {
         font-size: 0.65rem;
     }
@@ -644,6 +780,7 @@ body:has(.hero) .cabecera .navegacion li {
 
 /* HERO PRINCIPAL */
 
+/* Da estilo a la sección principal de la landing, donde aparece el mensaje de bienvenida. */
 .hero { /* Es la primera vista de la página web*/
     min-height: 700px;
     display: flex;
@@ -654,6 +791,7 @@ body:has(.hero) .cabecera .navegacion li {
     background-size: cover;
     background-repeat: no-repeat;
 }
+/* Da estilo a la sección principal de la landing, donde aparece el mensaje de bienvenida. */
 .hero-contenido {
     width: 90%;
     max-width: var(--ancho-contenedor);
@@ -663,10 +801,12 @@ body:has(.hero) .cabecera .navegacion li {
     z-index: 1;
 }
 
+/* Da estilo a la sección principal de la landing, donde aparece el mensaje de bienvenida. */
 .hero .etiqueta {
     margin-bottom: 25px;
 }
 
+/* Da estilo a la sección principal de la landing, donde aparece el mensaje de bienvenida. */
 .hero h1 {
     max-width: 700px;
     margin-bottom: 25px;
@@ -675,12 +815,14 @@ body:has(.hero) .cabecera .navegacion li {
     text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
 }
 
+/* Da estilo a la sección principal de la landing, donde aparece el mensaje de bienvenida. */
 .hero h1 span { /* E separado esta parte del titulo para para darle otro color y destacarla*/
     display: block;
      color: #E5B64F;
     text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
 }
 
+/* Da estilo a la sección principal de la landing, donde aparece el mensaje de bienvenida. */
 .hero-texto {
     margin-bottom: 35px;
     color: var(--color-blanco);
@@ -690,30 +832,38 @@ body:has(.hero) .cabecera .navegacion li {
 
 /* Adaptación del HERO a móviles */
 
+/* Adapto estos estilos a pantallas de hasta 768 píxeles de ancho. */
 @media (max-width: 768px) {
+    /* Da estilo a la sección principal de la landing, donde aparece el mensaje de bienvenida. */
     .hero {
         min-height: 600px;
         background-position: center center;
     }
 
+    /* Da estilo a la sección principal de la landing, donde aparece el mensaje de bienvenida. */
     .hero h1 {
         font-size: 4.5rem;
     }
 
+    /* Da estilo a la sección principal de la landing, donde aparece el mensaje de bienvenida. */
     .hero-texto {
         font-size: 1rem;
     }
 }
 
+/* Adapto estos estilos a pantallas de hasta 480 píxeles de ancho. */
 @media (max-width: 480px) {
+    /* Da estilo a la sección principal de la landing, donde aparece el mensaje de bienvenida. */
     .hero {
         min-height: 520px;
     }
 
+    /* Da estilo a la sección principal de la landing, donde aparece el mensaje de bienvenida. */
     .hero h1 {
         font-size: 3.2rem;
     }
 
+    /* Da estilo a la sección principal de la landing, donde aparece el mensaje de bienvenida. */
     .hero-contenido {
         padding: 70px 0;
     }
@@ -721,16 +871,19 @@ body:has(.hero) .cabecera .navegacion li {
 
 /* SECCIÓN ACADEMIA */
 
+/* Centra el contenido y limita su anchura para mantener una buena lectura. */
 .academia .contenedor { /* Esto es para cuando se visualiza en pantallas grandes se coloca la imagen y el texto uno al lado del otro*/
     display: flex;
     align-items: center;
     gap: 50px;
 }
 
+/* Da formato a la sección donde se presenta la academia. */
 .academia-imagen {
     flex: 1;
 }
 
+/* Controla cómo se muestran las imágenes para que se adapten al espacio disponible. */
 .academia-imagen img {
     width: 100%;
     max-height: 400px;
@@ -738,16 +891,20 @@ body:has(.hero) .cabecera .navegacion li {
     border-radius: 10px;
 }
 
+/* Da formato a la sección donde se presenta la academia. */
 .academia-contenido {
     flex: 1;
 }
 
+/* Adapto estos estilos a pantallas de hasta 768 píxeles de ancho. */
 @media (max-width: 768px) {
+    /* Centra el contenido y limita su anchura para mantener una buena lectura. */
     .academia .contenedor {
         flex-direction: column;
     }
 
     .academia-imagen,
+    /* Da formato a la sección donde se presenta la academia. */
     .academia-contenido {
         width: 100%;
     }
@@ -755,11 +912,13 @@ body:has(.hero) .cabecera .navegacion li {
 
 /* SECCIÓN ENTRENAMIENTOS */
 
+/* Organiza la sección y los elementos relacionados con los entrenamientos. */
 .entrenamientos {
     padding: 100px 0;
     background-color: var(--color-superficie);
 }
 
+/* Organiza el diseño de las tarjetas de contenido. */
 .tarjetas-entrenamiento { /* El grid lo utilizo para organizar las tarjetas en columnas*/
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -767,13 +926,16 @@ body:has(.hero) .cabecera .navegacion li {
     margin-top: 40px;
 }
 
+/* Organiza el diseño de las tarjetas de contenido. */
 .tarjeta {
     background-color: var(--color-fondo);
     border: 1px solid var(--color-superficie-clara);
     border-radius: 10px;
     overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);/*Cambio mio sin IA, para darle un poco mas de profundidad a las tarjetas*/
 }
 
+/* Organiza el diseño de las tarjetas de contenido. */
 .tarjeta img {
     width: 100%;
     height: 230px;
@@ -781,26 +943,31 @@ body:has(.hero) .cabecera .navegacion li {
     display: block;
 }
 
+/* Organiza el diseño de las tarjetas de contenido. */
 .tarjeta h3 {
     color: var(--color-dorado);
     padding: 20px 20px 10px;
 }
 
+/* Organiza el diseño de las tarjetas de contenido. */
 .tarjeta p {
     padding: 0 20px 25px;
     color: var(--color-texto);
 }
 
+/* Define la apariencia y distribución del elemento seleccionado por este bloque (.modalidades). */
 .modalidades {
     margin-top: 50px;
     text-align: center;
 }
 
+/* Ajusta la apariencia de los párrafos de texto. */
 .modalidades p {
     color: var(--color-dorado);
     margin-bottom: 20px;
 }
 
+/* Define la apariencia y distribución del elemento seleccionado por este bloque (.modalidades span). */
 .modalidades span {
     display: inline-block;
     margin: 8px;
@@ -810,7 +977,9 @@ body:has(.hero) .cabecera .navegacion li {
     color: var(--color-blanco);
 }
 
+/* Adapto estos estilos a pantallas de hasta 768 píxeles de ancho. */
 @media (max-width: 768px) {
+    /* Organiza el diseño de las tarjetas de contenido. */
     .tarjetas-entrenamiento {
         grid-template-columns: 1fr;
     }
@@ -818,11 +987,13 @@ body:has(.hero) .cabecera .navegacion li {
 
 /* SECCIÓN EQUIPO */
 
+/* Da formato a la sección donde se presenta el equipo. */
 .equipo {
     padding: 100px 0;
     background-color: var(--color-fondo);
 }
 
+/* Organiza el diseño de las tarjetas de contenido. */
 .tarjetas-equipo {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -830,6 +1001,7 @@ body:has(.hero) .cabecera .navegacion li {
     margin-top: 40px;
 }
 
+/* Organiza el diseño de las tarjetas de contenido. */
 .tarjeta-equipo {
     background-color: var(--color-superficie);
     border: 1px solid var(--color-superficie-clara);
@@ -837,6 +1009,7 @@ body:has(.hero) .cabecera .navegacion li {
     overflow: hidden;
 }
 
+/* Organiza el diseño de las tarjetas de contenido. */
 .tarjeta-equipo img {
     width: 100%;
     height: 320px;
@@ -845,35 +1018,43 @@ body:has(.hero) .cabecera .navegacion li {
     display: block;
 }
 
+/* Organiza el diseño de las tarjetas de contenido. */
 .tarjeta-equipo:nth-child(1) img {
     object-position: center 10%; /* Sirve para ajustar la imagen, me a sido util ir cambiando el porcentaje, cuanto mayor es el porcentaje la imagen sube y cuanto menor es el porcentaje la imagen baja*/
 }
 
+/* Organiza el diseño de las tarjetas de contenido. */
 .tarjeta-equipo:nth-child(2) img {
     object-position: center 15%;
 }
 
+/* Organiza el diseño de las tarjetas de contenido. */
 .tarjeta-equipo:nth-child(3) img {
     object-position: center;
 }
 
+/* Organiza el diseño de las tarjetas de contenido. */
 .tarjeta-equipo h3 {
     color: var(--color-dorado);
     padding: 20px 20px 5px;
 }
 
+/* Organiza el diseño de las tarjetas de contenido. */
 .tarjeta-equipo .cinturon {
     color: var(--color-dorado);
     font-weight: bold;
     padding: 0 20px 10px;
 }
 
+/* Organiza el diseño de las tarjetas de contenido. */
 .tarjeta-equipo p {
     color: var(--color-texto);
     padding: 0 20px 25px;
 }
 
+/* Adapto estos estilos a pantallas de hasta 768 píxeles de ancho. */
 @media (max-width: 768px) {
+    /* Organiza el diseño de las tarjetas de contenido. */
     .tarjetas-equipo {
         grid-template-columns: 1fr;
     }
@@ -882,21 +1063,25 @@ body:has(.hero) .cabecera .navegacion li {
 
 /* SECCIÓN FAMILIA */
 
+/* Da formato a la sección de la familia de la academia. */
 .familia {
     padding: 100px 0;
     background-color: var(--color-superficie);
 }
 
+/* Centra el contenido y limita su anchura para mantener una buena lectura. */
 .familia .contenedor {
     display: flex;
     align-items: center;
     gap: 50px;
 }
 
+/* Da formato a la sección de la familia de la academia. */
 .familia-imagen {
     flex: 1;
 }
 
+/* Controla cómo se muestran las imágenes para que se adapten al espacio disponible. */
 .familia-imagen img {
     width: 100%;
     max-height: 400px;
@@ -905,21 +1090,26 @@ body:has(.hero) .cabecera .navegacion li {
     display: block;
 }
 
+/* Da formato a la sección de la familia de la academia. */
 .familia-contenido {
     flex: 1;
 }
 
+/* Ajusta la apariencia de los párrafos de texto. */
 .familia-contenido p {
     color: var(--color-texto);
     line-height: 1.7;
 }
 
+/* Adapto estos estilos a pantallas de hasta 768 píxeles de ancho. */
 @media (max-width: 768px) {
+    /* Centra el contenido y limita su anchura para mantener una buena lectura. */
     .familia .contenedor {
         flex-direction: column;
     }
 
     .familia-imagen,
+    /* Da formato a la sección de la familia de la academia. */
     .familia-contenido {
         width: 100%;
     }
@@ -928,21 +1118,25 @@ body:has(.hero) .cabecera .navegacion li {
 
 /* SECCIÓN COMPETICIONES */
 
+/* Da formato a la sección dedicada a las competiciones. */
 .competiciones {
     padding: 100px 0;
     background-color: var(--color-fondo);
 }
 
+/* Define la apariencia de los títulos para mantener la jerarquía visual. */
 .competiciones h2 {
     margin-bottom: 40px;
 }
 
+/* Da formato a la sección dedicada a las competiciones. */
 .galeria-competiciones {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 30px;
 }
 
+/* Da formato a la sección dedicada a las competiciones. */
 .foto-competicion {
     background-color: var(--color-superficie);
     border: 1px solid var(--color-superficie-clara);
@@ -950,6 +1144,7 @@ body:has(.hero) .cabecera .navegacion li {
     overflow: hidden;
 }
 
+/* Controla cómo se muestran las imágenes para que se adapten al espacio disponible. */
 .foto-competicion img {
     width: 100%;
     height: 250px;
@@ -957,18 +1152,22 @@ body:has(.hero) .cabecera .navegacion li {
     display: block;
 }
 
+/* Define la apariencia de los títulos para mantener la jerarquía visual. */
 .foto-competicion h3 {
     color: var(--color-dorado);
     padding: 20px 20px 10px;
 }
 
+/* Ajusta la apariencia de los párrafos de texto. */
 .foto-competicion p {
     color: var(--color-texto);
     padding: 0 20px 25px;
     line-height: 1.6;
 }
 
+/* Adapto estos estilos a pantallas de hasta 768 píxeles de ancho. */
 @media (max-width: 768px) {
+    /* Da formato a la sección dedicada a las competiciones. */
     .galeria-competiciones {
         grid-template-columns: 1fr;
     }
@@ -977,22 +1176,26 @@ body:has(.hero) .cabecera .navegacion li {
 
 /* SECCIÓN FILOSOFÍA */
 
+/* Da estilo a los elementos que presentan los valores y la filosofía de la academia. */
 .filosofia {
     padding: 100px 0;
     background-color: var(--color-superficie);
     text-align: center;
 }
 
+/* Da estilo a los elementos que presentan los valores y la filosofía de la academia. */
 .filosofia h2 {
     margin-bottom: 40px;
 }
 
+/* Da estilo a los elementos que presentan los valores y la filosofía de la academia. */
 .valores {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 25px;
 }
 
+/* Da estilo a los elementos que presentan los valores y la filosofía de la academia. */
 .valor {
     padding: 30px 20px;
     background-color: var(--color-fondo);
@@ -1000,17 +1203,21 @@ body:has(.hero) .cabecera .navegacion li {
     border-radius: 10px;
 }
 
+/* Da estilo a los elementos que presentan los valores y la filosofía de la academia. */
 .valor h3 {
     color: var(--color-dorado);
     margin-bottom: 15px;
 }
 
+/* Da estilo a los elementos que presentan los valores y la filosofía de la academia. */
 .valor p {
     color: var(--color-texto);
     line-height: 1.6;
 }
 
+/* Adapto estos estilos a pantallas de hasta 768 píxeles de ancho. */
 @media (max-width: 768px) {
+    /* Da estilo a los elementos que presentan los valores y la filosofía de la academia. */
     .valores {
         grid-template-columns: 1fr;
     }
@@ -1019,6 +1226,7 @@ body:has(.hero) .cabecera .navegacion li {
 
 /* SECCIÓN CONTACTO */
 
+/* Organiza la información de contacto y sus elementos. */
 .contacto {
     padding: 100px 0;
     background-color: var(--color-fondo);
@@ -1026,14 +1234,17 @@ body:has(.hero) .cabecera .navegacion li {
 
 .contacto > .contenedor > .etiqueta,
 .contacto > .contenedor > h2,
+/* Organiza la información de contacto y sus elementos. */
 .texto-contacto {
     text-align: center;
 }
 
+/* Define la apariencia de los títulos para mantener la jerarquía visual. */
 .contacto h2 {
     margin-bottom: 20px;
 }
 
+/* Organiza la información de contacto y sus elementos. */
 .texto-contacto {
     color: var(--color-texto);
     line-height: 1.7;
@@ -1041,6 +1252,7 @@ body:has(.hero) .cabecera .navegacion li {
     margin: 0 auto 50px;
 }
 
+/* Organiza la información de contacto y sus elementos. */
 .contacto-contenido { /* Es para organizar la información de contacto y el formulario en dos columnas*/
     display: grid;
     grid-template-columns: 1fr 1.2fr;
@@ -1048,6 +1260,7 @@ body:has(.hero) .cabecera .navegacion li {
     align-items: start;
 }
 
+/* Organiza la información de contacto y sus elementos. */
 .contacto-info {
     padding: 30px;
     background-color: var(--color-superficie);
@@ -1055,30 +1268,37 @@ body:has(.hero) .cabecera .navegacion li {
     border-radius: 10px;
 }
 
+/* Define la apariencia de los títulos para mantener la jerarquía visual. */
 .contacto-info h3 {
     color: var(--color-dorado);
     margin-bottom: 20px;
 }
 
+/* Ajusta la apariencia de los párrafos de texto. */
 .contacto-info p {
     color: var(--color-texto);
     line-height: 1.7;
     margin-bottom: 30px;
 }
 
+/* Adapto estos estilos a pantallas de hasta 768 píxeles de ancho. */
 @media (max-width: 768px) {
+    /* Organiza la información de contacto y sus elementos. */
     .contacto-contenido {
         grid-template-columns: 1fr;
     }
 }
 
+/* Ajusto estos estilos para pantallas de tamaño intermedio, entre los anchos indicados en esta consulta. */
 @media (min-width: 769px) and (max-width: 1000px) {
     .tarjetas-entrenamiento,
     .tarjetas-equipo,
+    /* Da formato a la sección dedicada a las competiciones. */
     .galeria-competiciones {
         grid-template-columns: repeat(2, 1fr);
     }
 
+    /* Da estilo a los elementos que presentan los valores y la filosofía de la academia. */
     .valores {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -1093,17 +1313,20 @@ body:has(.hero) .cabecera .navegacion li {
 
 /* Página de inicio */
 
+/* Da formato al bloque de presentación de la página. */
 .pagina-interior .presentacion {
     padding: 80px 0;
     text-align: center;
 }
 
+/* Da formato al bloque de presentación de la página. */
 .pagina-interior .presentacion h1 {
     color: var(--color-blanco);
     font-size: 3.5rem;
     margin-bottom: 20px;
 }
 
+/* Da formato al bloque de presentación de la página. */
 .pagina-interior .presentacion p {
     color: var(--color-texto);
     max-width: 800px;
@@ -1111,6 +1334,7 @@ body:has(.hero) .cabecera .navegacion li {
     line-height: 1.7;
 }
 
+/* Da formato al bloque de presentación de la página. */
 .pagina-interior .presentacion .etiqueta {
     color: var(--color-dorado);
     font-weight: 700;
@@ -1120,6 +1344,7 @@ body:has(.hero) .cabecera .navegacion li {
 
 /* Tarjetas de acceso */
 
+/* Ajusta este elemento para las páginas interiores del sitio. */
 .pagina-interior .accesos {
     padding: 60px 0 80px;
     background-color: var(--color-superficie);
@@ -1127,17 +1352,20 @@ body:has(.hero) .cabecera .navegacion li {
 }
 
 .pagina-interior .accesos h2,
+/* Define la apariencia de los títulos para mantener la jerarquía visual. */
 .pagina-interior .sobre-bjj h2 {
     color: var(--color-dorado);
     font-size: 2.5rem;
     margin-bottom: 15px;
 }
 
+/* Ajusta este elemento para las páginas interiores del sitio. */
 .pagina-interior .accesos-intro {
     color: var(--color-texto);
     margin-bottom: 40px;
 }
 
+/* Organiza el diseño de las tarjetas de contenido. */
 .pagina-interior .tarjetas-inicio {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -1145,6 +1373,7 @@ body:has(.hero) .cabecera .navegacion li {
     text-align: left;
 }
 
+/* Organiza el diseño de las tarjetas de contenido. */
 .pagina-interior .tarjeta-inicio {
     display: flex;
     flex-direction: column;
@@ -1156,17 +1385,20 @@ body:has(.hero) .cabecera .navegacion li {
 }
 
 .pagina-interior .tarjeta-inicio:hover,
+/* Indico visualmente qué elemento está seleccionado al navegar con el teclado. */
 .pagina-interior .tarjeta-inicio:focus-within {
     border-color: var(--color-dorado);
     box-shadow: 0 0 12px rgba(214, 164, 66, 0.2);
 }
 
+/* Organiza el diseño de las tarjetas de contenido. */
 .pagina-interior .tarjeta-inicio img {
     width: 100%;
     height: 220px;
     object-fit: cover;
 }
 
+/* Organiza el diseño de las tarjetas de contenido. */
 .pagina-interior .tarjeta-inicio-contenido {
     display: flex;
     flex-direction: column;
@@ -1174,18 +1406,21 @@ body:has(.hero) .cabecera .navegacion li {
     padding: 25px;
 }
 
+/* Organiza el diseño de las tarjetas de contenido. */
 .pagina-interior .tarjeta-inicio h3 {
     color: var(--color-dorado);
     font-size: 1.5rem;
     margin-bottom: 12px;
 }
 
+/* Organiza el diseño de las tarjetas de contenido. */
 .pagina-interior .tarjeta-inicio p {
     color: var(--color-texto);
     line-height: 1.6;
     margin-bottom: 25px;
 }
 
+/* Define la apariencia y el comportamiento visual de este botón. */
 .pagina-interior .boton-tarjeta {
     display: inline-block;
     align-self: flex-start;
@@ -1200,6 +1435,7 @@ body:has(.hero) .cabecera .navegacion li {
     transition: background-color 0.3s, color 0.3s;
 }
 
+/* Cambio el aspecto del elemento cuando el ratón pasa por encima. */
 .pagina-interior .boton-tarjeta:hover {
     background-color: var(--color-blanco);
     color: var(--color-fondo);
@@ -1207,14 +1443,17 @@ body:has(.hero) .cabecera .navegacion li {
 
 /* Información sobre el BJJ */
 
+/* Ajusta este elemento para las páginas interiores del sitio. */
 .pagina-interior .sobre-bjj {
     padding: 80px 0;
 }
 
+/* Define la apariencia de los títulos para mantener la jerarquía visual. */
 .pagina-interior .sobre-bjj h2 {
     margin-bottom: 15px;
 }
 
+/* Ajusta la apariencia de los párrafos de texto. */
 .pagina-interior .sobre-bjj p {
     color: var(--color-texto);
     line-height: 1.8;
@@ -1224,7 +1463,9 @@ body:has(.hero) .cabecera .navegacion li {
 
 /* Adaptación a pantallas medianas */
 
+/* Adapto estos estilos a pantallas de hasta 1000 píxeles de ancho. */
 @media (max-width: 1000px) {
+    /* Organiza el diseño de las tarjetas de contenido. */
     .pagina-interior .tarjetas-inicio {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -1232,24 +1473,30 @@ body:has(.hero) .cabecera .navegacion li {
 
 /* Adaptación a móviles */
 
+/* Adapto estos estilos a pantallas de hasta 600 píxeles de ancho. */
 @media (max-width: 600px) {
+    /* Da formato al bloque de presentación de la página. */
     .pagina-interior .presentacion {
         padding: 55px 0;
     }
 
+    /* Da formato al bloque de presentación de la página. */
     .pagina-interior .presentacion h1 {
         font-size: 2.5rem;
     }
 
+    /* Organiza el diseño de las tarjetas de contenido. */
     .pagina-interior .tarjetas-inicio {
         grid-template-columns: 1fr;
     }
 
     .pagina-interior .accesos h2,
+    /* Define la apariencia de los títulos para mantener la jerarquía visual. */
     .pagina-interior .sobre-bjj h2 {
         font-size: 2rem;
     }
 
+    /* Organiza el diseño de las tarjetas de contenido. */
     .pagina-interior .tarjeta-inicio img {
         height: 200px;
     }
@@ -1257,14 +1504,17 @@ body:has(.hero) .cabecera .navegacion li {
 
 /* Ajuste del encuadre de algunas fotografías */
 
+/* Organiza el diseño de las tarjetas de contenido. */
 .pagina-interior .tarjeta-inicio:nth-child(3) img {
     object-position: center 35%;
 }
 
+/* Organiza el diseño de las tarjetas de contenido. */
 .pagina-interior .tarjeta-inicio:nth-child(6) img {
     object-position: center 35%;
 }
 
+/* Da formato al bloque de presentación de la página. */
 .pagina-interior .presentacion {
     padding: 110px 0;
     text-align: center;
@@ -1278,12 +1528,14 @@ body:has(.hero) .cabecera .navegacion li {
 
 /* Sección de primera clase gratuita */
 
+/* Ajusta este elemento para las páginas interiores del sitio. */
 .pagina-interior .clase-gratuita {
     padding: 65px 0;
     background-color: var(--color-superficie);
     border-top: 1px solid var(--color-superficie-clara);
 }
 
+/* Centra el contenido y limita su anchura para mantener una buena lectura. */
 .pagina-interior .clase-gratuita .contenedor {
     display: flex;
     align-items: center;
@@ -1291,10 +1543,12 @@ body:has(.hero) .cabecera .navegacion li {
     gap: 40px;
 }
 
+/* Ajusta este elemento para las páginas interiores del sitio. */
 .pagina-interior .clase-gratuita-texto {
     max-width: 750px;
 }
 
+/* Da formato a la pequeña etiqueta que acompaña a algunos títulos. */
 .pagina-interior .clase-gratuita .etiqueta {
     color: var(--color-dorado);
     font-weight: 700;
@@ -1302,17 +1556,20 @@ body:has(.hero) .cabecera .navegacion li {
     margin-bottom: 15px;
 }
 
+/* Define la apariencia de los títulos para mantener la jerarquía visual. */
 .pagina-interior .clase-gratuita h2 {
     color: var(--color-blanco);
     font-size: 2.5rem;
     margin-bottom: 15px;
 }
 
+/* Ajusta la apariencia de los párrafos de texto. */
 .pagina-interior .clase-gratuita-texto p:not(.etiqueta) {
     color: var(--color-texto);
     line-height: 1.7;
 }
 
+/* Define la apariencia y el comportamiento visual de este botón. */
 .pagina-interior .boton-clase-gratuita {
     flex-shrink: 0;
     display: inline-block;
@@ -1326,22 +1583,27 @@ body:has(.hero) .cabecera .navegacion li {
     transition: background-color 0.3s, color 0.3s;
 }
 
+/* Cambio el aspecto del elemento cuando el ratón pasa por encima. */
 .pagina-interior .boton-clase-gratuita:hover {
     background-color: var(--color-blanco);
     color: var(--color-fondo);
 }
 
+/* Adapto estos estilos a pantallas de hasta 768 píxeles de ancho. */
 @media (max-width: 768px) {
+    /* Centra el contenido y limita su anchura para mantener una buena lectura. */
     .pagina-interior .clase-gratuita .contenedor {
         flex-direction: column;
         align-items: flex-start;
         gap: 25px;
     }
 
+    /* Define la apariencia de los títulos para mantener la jerarquía visual. */
     .pagina-interior .clase-gratuita h2 {
         font-size: 2rem;
     }
 
+    /* Define la apariencia y el comportamiento visual de este botón. */
     .pagina-interior .boton-clase-gratuita {
         font-size: 0.85rem;
     }
@@ -1351,6 +1613,7 @@ body:has(.hero) .cabecera .navegacion li {
    9. FORMULARIO
    ========================================================= */
 
+/* Da formato al formulario y a sus campos para que sean claros y fáciles de utilizar. */
 .formulario {
     width: 100%;
     padding: 30px;
@@ -1359,12 +1622,14 @@ body:has(.hero) .cabecera .navegacion li {
     border-radius: 10px;
 }
 
+/* Da formato al formulario y a sus campos para que sean claros y fáciles de utilizar. */
 .campo {
     display: flex;
     flex-direction: column;
     margin-bottom: 20px;
 }
 
+/* Da formato al formulario y a sus campos para que sean claros y fáciles de utilizar. */
 .campo label {
     margin-bottom: 8px;
     color: var(--color-blanco);
@@ -1373,6 +1638,7 @@ body:has(.hero) .cabecera .navegacion li {
 
 .campo input,
 .campo select,
+/* Da formato al formulario y a sus campos para que sean claros y fáciles de utilizar. */
 .campo textarea {
     width: 100%;
     padding: 12px;
@@ -1386,22 +1652,27 @@ body:has(.hero) .cabecera .navegacion li {
 
 .campo input:focus, /* Al seleccionar un campo del formulario se marca el borde en dorado*/
 .campo select:focus,
+/* Indico visualmente qué elemento está seleccionado al navegar con el teclado. */
 .campo textarea:focus {
     border-color: var(--color-dorado);
     outline: 2px solid var(--color-dorado);
     outline-offset: 2px;
 }
 
+/* Da formato al formulario y a sus campos para que sean claros y fáciles de utilizar. */
 .campo textarea {
     resize: vertical;
 }
 
+/* Da formato al formulario y a sus campos para que sean claros y fáciles de utilizar. */
 .formulario button {
     width: 100%;
     cursor: pointer;
 }
 
+/* Adapto estos estilos a pantallas de hasta 600 píxeles de ancho. */
 @media (max-width: 600px) {
+    /* Da formato al formulario y a sus campos para que sean claros y fáciles de utilizar. */
     .formulario {
         padding: 22px;
     }
@@ -1415,12 +1686,14 @@ body:has(.hero) .cabecera .navegacion li {
    10. PIE DE PÁGINA
    ========================================================= */
 
+/* Define la apariencia y distribución del elemento seleccionado por este bloque (.pie). */
 .pie {
     padding: 60px 0 25px;
     background-color: var(--color-superficie);
     border-top: 1px solid var(--color-superficie-clara);
 }
 
+/* Organiza la información, los enlaces y los datos de contacto del pie de página. */
 .pie-contenido {
     display: flex;
     justify-content: space-between;
@@ -1430,10 +1703,12 @@ body:has(.hero) .cabecera .navegacion li {
 
 .pie-marca,
 .pie-navegacion,
+/* Organiza la información, los enlaces y los datos de contacto del pie de página. */
 .pie-contacto {
     flex: 1;
 }
 
+/* Organiza la cabecera de la página y la presentación del logotipo. */
 .pie-marca img {
     width: 120px;
     height: auto;
@@ -1441,27 +1716,32 @@ body:has(.hero) .cabecera .navegacion li {
     transition: transform 0.3s;
 }
 
+/* Cambio el aspecto del elemento cuando el ratón pasa por encima. */
 .pie-marca img:hover {
     transform: scale(1.05);
 }
 
 .pie-marca h3,
 .pie-navegacion h3,
+/* Organiza la información, los enlaces y los datos de contacto del pie de página. */
 .pie-contacto h3 {
     color: var(--color-dorado);
     margin-bottom: 10px;
 }
 
+/* Organiza la cabecera de la página y la presentación del logotipo. */
 .pie-marca p {
     color: var(--color-texto);
 }
 
+/* Da formato al menú de navegación y a sus enlaces. */
 .pie-navegacion {
     display: flex;
     flex-direction: column;
     gap: 15px;
 }
 
+/* Da formato al menú de navegación y a sus enlaces. */
 .pie-navegacion nav {
     display: flex;
     flex-wrap: wrap;
@@ -1469,6 +1749,7 @@ body:has(.hero) .cabecera .navegacion li {
 }
 
 .pie-navegacion a,
+/* Organiza la información, los enlaces y los datos de contacto del pie de página. */
 .pie-contacto a {
     color: var(--color-texto);
     text-decoration: none;
@@ -1476,31 +1757,37 @@ body:has(.hero) .cabecera .navegacion li {
 }
 
 .pie-navegacion a:hover,
+/* Cambio el aspecto del elemento cuando el ratón pasa por encima. */
 .pie-contacto a:hover {
     color: var(--color-dorado);
 }
 
+/* Organiza la información, los enlaces y los datos de contacto del pie de página. */
 .pie-contacto {
     display: flex;
     flex-direction: column;
     gap: 12px;
 }
 
+/* Organiza la información, los enlaces y los datos de contacto del pie de página. */
 .pie-contacto p {
     color: var(--color-texto);
     line-height: 1.5;
 }
 
+/* Organiza la información, los enlaces y los datos de contacto del pie de página. */
 .pie-contacto strong {
     color: var(--color-blanco);
 }
 
+/* Organiza la información, los enlaces y los datos de contacto del pie de página. */
 .pie-final {
     border-top: 1px solid var(--color-superficie-clara);
     padding-top: 25px;
     text-align: center;
 }
 
+/* Organiza la información, los enlaces y los datos de contacto del pie de página. */
 .pie-final p {
     color: var(--color-texto);
     margin-bottom: 10px;
@@ -1508,7 +1795,9 @@ body:has(.hero) .cabecera .navegacion li {
 
 /* Adaptación del pie de página a móviles */
 
+/* Adapto estos estilos a pantallas de hasta 768 píxeles de ancho. */
 @media (max-width: 768px) {
+    /* Organiza la información, los enlaces y los datos de contacto del pie de página. */
     .pie-contenido {
         flex-direction: column;
         text-align: center;
@@ -1518,10 +1807,12 @@ body:has(.hero) .cabecera .navegacion li {
 
     .pie-marca,
     .pie-navegacion,
+    /* Organiza la información, los enlaces y los datos de contacto del pie de página. */
     .pie-contacto {
         width: 100%;
     }
 
+    /* Da formato al menú de navegación y a sus enlaces. */
     .pie-navegacion nav {
         justify-content: center;
     }
@@ -1530,6 +1821,7 @@ body:has(.hero) .cabecera .navegacion li {
 
 /* Distribución de enlaces en el pie de la landing */
 
+/* Da formato al menú de navegación y a sus enlaces. */
 body:has(.hero) .pie-navegacion nav {
     display: grid;
     grid-template-columns: repeat(2, max-content);
@@ -1539,6 +1831,7 @@ body:has(.hero) .pie-navegacion nav {
 /* Organización del pie de las páginas interiores */
 
 .pagina-interior .pie-escuela,
+/* Organiza la información, los enlaces y los datos de contacto del pie de página. */
 .pagina-interior .pie-disciplinas {
     flex: 1;
     display: flex;
@@ -1547,6 +1840,7 @@ body:has(.hero) .pie-navegacion nav {
 }
 
 .pagina-interior .pie-escuela nav,
+/* Da formato al menú de navegación y a sus enlaces. */
 .pagina-interior .pie-disciplinas nav {
     display: flex;
     flex-direction: column;
@@ -1554,6 +1848,7 @@ body:has(.hero) .pie-navegacion nav {
 }
 
 .pagina-interior .pie-escuela a,
+/* Organiza la información, los enlaces y los datos de contacto del pie de página. */
 .pagina-interior .pie-disciplinas a {
     color: var(--color-texto);
     text-decoration: none;
@@ -1561,12 +1856,14 @@ body:has(.hero) .pie-navegacion nav {
 }
 
 .pagina-interior .pie-escuela a:hover,
+/* Cambio el aspecto del elemento cuando el ratón pasa por encima. */
 .pagina-interior .pie-disciplinas a:hover {
     color: var(--color-dorado);
 }
 
 /* Enlace a la política de privacidad */
 
+/* Organiza la información, los enlaces y los datos de contacto del pie de página. */
 .pie-final {
     display: flex;
     align-items: center;
@@ -1575,29 +1872,35 @@ body:has(.hero) .pie-navegacion nav {
     gap: 15px;
 }
 
+/* Organiza la información, los enlaces y los datos de contacto del pie de página. */
 .pie-final p {
     margin-bottom: 0;
 }
 
+/* Organiza la información, los enlaces y los datos de contacto del pie de página. */
 .pie-final a {
     color: var(--color-texto);
     text-decoration: none;
     transition: color 0.3s;
 }
 
+/* Cambio el aspecto del elemento cuando el ratón pasa por encima. */
 .pie-final a:hover {
     color: var(--color-dorado);
 }
 
 /* Adaptación del pie a móviles */
 
+/* Adapto estos estilos a pantallas de hasta 768 píxeles de ancho. */
 @media (max-width: 768px) {
+    /* Da formato al menú de navegación y a sus enlaces. */
     body:has(.hero) .pie-navegacion nav {
         grid-template-columns: repeat(2, max-content);
         justify-content: center;
         gap: 15px 25px;
     }
 
+    /* Organiza la información, los enlaces y los datos de contacto del pie de página. */
     .pagina-interior .pie-contenido {
         flex-direction: column;
         align-items: center;
@@ -1606,10 +1909,12 @@ body:has(.hero) .pie-navegacion nav {
 
     .pagina-interior .pie-escuela,
     .pagina-interior .pie-disciplinas,
+    /* Organiza la información, los enlaces y los datos de contacto del pie de página. */
     .pagina-interior .pie-contacto {
         align-items: center;
     }
 
+    /* Organiza la información, los enlaces y los datos de contacto del pie de página. */
     .pie-final {
         flex-direction: column;
         text-align: center;
@@ -1617,6 +1922,7 @@ body:has(.hero) .pie-navegacion nav {
 }
 
 .pagina-interior .pie-escuela h3,
+/* Organiza la información, los enlaces y los datos de contacto del pie de página. */
 .pagina-interior .pie-disciplinas h3 {/*Da el color a La academia y a Disciplinas*/
     color: var(--color-dorado);
 }
@@ -1630,6 +1936,7 @@ body:has(.hero) .pie-navegacion nav {
 .tarjeta,
 .tarjeta-equipo,
 .foto-competicion,
+/* Da estilo a los elementos que presentan los valores y la filosofía de la academia. */
 .valor {
     transition: transform 0.3s, border-color 0.3s;
 }
@@ -1637,6 +1944,7 @@ body:has(.hero) .pie-navegacion nav {
 .tarjeta:hover, /* Es para que cuando pasemos el raton por encima de las tarjetas como que suban un poco*/
 .tarjeta-equipo:hover,
 .foto-competicion:hover,
+/* Cambio el aspecto del elemento cuando el ratón pasa por encima. */
 .valor:hover {
     transform: translateY(-8px);
     border-color: var(--color-dorado);
@@ -1644,16 +1952,19 @@ body:has(.hero) .pie-navegacion nav {
 
 /* Efectos de los botones */
 
+/* Define la apariencia y el comportamiento visual de este botón. */
 .boton {
     transition: transform 0.3s, background-color 0.3s;
 }
 
+/* Cambio el aspecto del elemento cuando el ratón pasa por encima. */
 .boton:hover {
     transform: translateY(-2px);
 }
 
 /* Transiciones de los enlaces */
 
+/* Da formato al menú de navegación y a sus enlaces. */
 .navegacion a {
     transition: color 0.3s;
 }
@@ -1664,13 +1975,16 @@ body:has(.hero) .pie-navegacion nav {
    12. MOVIMIENTO REDUCIDO
    ========================================================= */
 
+/* Aplico estos ajustes cuando el usuario tiene activada la opción de reducir el movimiento. */
 @media (prefers-reduced-motion: reduce) { /* Esto sirve para reducir las animacions y que tengan menos movimiento*/
+    /* Define los ajustes generales de la página, como el desplazamiento, el fondo y el texto. */
     html {
         scroll-behavior: auto;
     }
 
     *,
     *::before,
+    /* Define la apariencia y distribución del elemento seleccionado por este bloque (*::after). */
     *::after {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
